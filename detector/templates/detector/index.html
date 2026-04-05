@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spam Detector</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        textarea { width: 50%; height: 100px; padding: 10px; font-size: 16px; }
+        button { padding: 10px 20px; font-size: 16px; background-color: #28a745; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; font-size: 24px; font-weight: bold; }
+        .spam { color: red; }
+        .not-spam { color: green; }
+    </style>
+</head>
+<body>
+
+    <h1>Spam Detector</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="message" placeholder="Enter your message here..." required>{{ user_input }}</textarea><br><br>
+        <button type="submit">Check Message</button>
+    </form>
+
+    {% if result %}
+        <div class="result {% if result == 'SPAM' %}spam{% else %}not-spam{% endif %}">
+            Prediction: {{ result }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
